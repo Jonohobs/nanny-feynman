@@ -37,6 +37,7 @@ mkdir -p ~/.claude/skills/nanny-feynman
 cp SKILL.md ~/.claude/skills/nanny-feynman/SKILL.md
 cp questions.md ~/.claude/skills/nanny-feynman/questions.md
 cp doris.md ~/.claude/skills/nanny-feynman/doris.md
+cp follow-up.md ~/.claude/skills/nanny-feynman/follow-up.md
 ```
 
 Then trigger it with any of:
@@ -45,10 +46,15 @@ Then trigger it with any of:
 - `/doris`
 - "quiz me"
 - "explain this to me simply"
+- "Doris, follow up on what we've covered recently" (loads [follow-up.md](follow-up.md))
 
 ### As a standalone prompt
 
-Copy the contents of [SKILL.md](SKILL.md) into any LLM conversation. The character and technique work with any model that can follow system prompts.
+Copy the contents of [SKILL.md](SKILL.md) into any LLM conversation (add [follow-up.md](follow-up.md) too if you want the follow-up mode). The character and technique work with any model that can follow system prompts.
+
+### Following up on recent learning
+
+Ask “Doris, follow up on what we've covered recently” and supply the relevant context or an earlier review receipt. Include [follow-up.md](follow-up.md) alongside the main prompt for this mode. Doris starts with one teach-back question, checks the actual gap, then tries a different example. She distinguishes something discussed from understanding you have demonstrated and leaves a short receipt for a later review. Memory retrieval and scheduled reminders depend on the host; the prompt does not provide them by itself.
 
 ### Integrated into any LLM
 
@@ -60,6 +66,7 @@ The prompt in SKILL.md is model-agnostic. Use it as a system prompt, a custom in
 |------|---------|
 | [SKILL.md](SKILL.md) | The full skill prompt — Doris's character, the Feynman flow, and all instructions |
 | [questions.md](questions.md) | A starter bank of leading questions for when you don't bring a topic of your own, each with a Doris-style hint |
+| [follow-up.md](follow-up.md) | Review recent work, revisit gaps, and carry dated evidence into a later session |
 | [doris.md](doris.md) | Doris's full character sheet — personality, quirks, key phrases, teaching style |
 | [LICENSE](LICENSE) | Apache 2.0 |
 
